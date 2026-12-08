@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>FF14 三服即時查價與市場雷達（Public v5）</title>
+  <title>FF14 三服即時查價與市場雷達（Public v6）</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
     tailwind.config = { darkMode: 'class' };
@@ -53,7 +53,7 @@
           💰 查稅
         </button>
         <button id="btnThemeToggle" type="button" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 dark:bg-slate-900 dark:hover:bg-slate-800 dark:text-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium transition cursor-pointer" title="切換深色／淺色模式">
-          🌙 深色
+          ☀️ 淺色
         </button>
         <select id="autoRefreshSelect" aria-label="自動更新頻率" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs sm:text-sm text-slate-700 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer">
           <option value="0">自動更新：關閉</option>
@@ -547,7 +547,7 @@
       soundAlert: false,
       alertedIds: new Set(),
       hqFilter: 'all',
-      darkMode: false,
+      darkMode: true,
       currentSearchItem: null,
       lastRawSearch: null,
       topRatioItem: null,
@@ -568,7 +568,7 @@
     function initTheme() {
       let saved = null;
       try { saved = localStorage.getItem(THEME_KEY); } catch (_) {}
-      applyTheme(saved === 'dark');
+      applyTheme(saved !== 'light');
     }
 
     function initWatchlist() {
@@ -727,7 +727,7 @@
       } catch (_) {}
     }
 
-    const BASE_PAGE_TITLE = 'FF14 三服即時查價與市場雷達（Public v5）';
+    const BASE_PAGE_TITLE = 'FF14 三服即時查價與市場雷達（Public v6）';
     let titleFlashTimer = null;
     let titleFlashToggle = false;
 
